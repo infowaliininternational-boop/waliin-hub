@@ -1,0 +1,11 @@
+{
+  "name": "WALIIN International Hub",
+  "short_name": "WALIIN Hub",
+  "description": "WALIIN International General Trading & Investment Hub PLC — accessible trade, media, and offline-ready catalog.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050914",
+  "theme_color": "#050914",
+  "lang": "am"
+}
