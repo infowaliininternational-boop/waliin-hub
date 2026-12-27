@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; img-src 'self' https: data: blob:; media-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="theme-color" content="#050914" />
+  <meta name="description" content="WALIIN International General Trading & Investment Hub PLC — accessible B2B, B2C, B2G, and B2W catalog with offline reading support." />
+  <link rel="manifest" href="./manifest.json" />
+  <title>WALIIN International — Global Trade, Media &amp; Accessible Hub</title>
+  <style>
+    :root {
+      --bg: #050914;
+      --surface: #0e1830;
+      --card: #091227;
+      --line: rgba(250, 204, 21, 0.25);
+      --line-soft: rgba(148, 163, 184, 0.24);
+      --gold: #facc15;
+      --lavender: #c4b5fd;
+      --emerald: #22c55e;
+      --sky: #38bdf8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --radius: 16px;
+      --font-scale: 1;
+    }
+    body.high-contrast {
+      --bg: #000000;
+      --surface: #000000;
+      --card: #000000;
+      --line: #ffff00;
+      --line-soft: #ffffff;
+      --gold: #ffff00;
+      --lavender: #ffffff;
+      --emerald: #00ff66;
+      --sky: #66d9ff;
+      --text: #ffffff;
+      --muted: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Noto Sans Ethiopic", sans-serif; }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 10px; }
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(5, 9, 20, 0.96);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+    }
+    body.high-contrast header { background: #000; }
+    .header-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      justify-content: space-between; align-items: center;
+    }
+    .brand { font-weight: 800; font-size: 0.98rem; color: var(--gold); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    nav.jump a {
+      text-decoration: none; font-size: 0.82rem; font-weight: 700; color: var(--text);
+      padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line-soft); background: var(--card);
+    }
+    select, input, textarea, button {
+      background: #070f22; color: var(--text); border: 1px solid var(--line-soft);
+      border-radius: 10px; padding: 8px 11px; font-size: 0.88rem; min-height: 44px;
+    }
+    body.high-contrast select,
+    body.high-contrast input,
+    body.high-contrast textarea,
+    body.high-contrast button { background: #000; border-color: #fff; }
+    button { cursor: pointer; font-weight: 700; }
+    button.gold { background: var(--gold); color: #050914; border: none; }
+    button.emerald { background: var(--emerald); color: #04130a; border: none; }
+    button.sky { background: var(--sky); color: #04131d; border: none; }
+    button.active { background: var(--lavender); color: #090616; border-color: var(--lavender); }
+    main { max-width: 1140px; margin: 0 auto; padding: 18px 14px 52px; display: grid; gap: 18px; }
+    .hero, .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px; display: grid; gap: 13px;
+    }
+    h1 { font-size: clamp(1.35rem, 4vw, 2.05rem); line-height: 1.25; }
+    h2 { font-size: 1.15rem; color: var(--gold); }
+    .muted { font-size: 0.88rem; color: var(--muted); }
+    .live-banner {
+      font-size: 0.85rem; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--line-soft); background: var(--card); color: var(--text);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .badge {
+      width: fit-content; font-size: 0.75rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--lavender);
+    }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--emerald); }
+    .script-box {
+      background: #060c1b; border-left: 3px solid var(--gold);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; white-space: pre-wrap;
+    }
+    body.high-contrast .script-box { background: #000; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 9px; }
+    label { display: grid; gap: 4px; font-size: 0.82rem; color: var(--muted); }
+    footer {
+      max-width: 1140px; margin: 0 auto; padding: 0 14px 36px;
+      font-size: 0.82rem; color: var(--muted); text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ወደ ዋና ይዘት ዝለል</a>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">WALIIN INTERNATIONAL HUB</div>
+      <nav class="jump" aria-label="የገጽ ክፍሎች">
+        <a href="#voice-tools">ድምጽ</a>
+        <a href="#media">ሚዲያ</a>
+        <a href="#catalog">ካታሎግ</a>
+        <a href="#publish">ጨምር</a>
+      </nav>
+      <div class="row" role="group" aria-label="የተደራሽነት መቆጣጠሪያዎች">
+        <button type="button" onclick="setScale(-0.1)" aria-label="ጽሑፍ አሳንስ">A-</button>
+        <button type="button" onclick="resetScale()" aria-label="መደበኛ የጽሑፍ መጠን">A</button>
+        <button type="button" onclick="setScale(0.1)" aria-label="ጽሑፍ አሳድግ">A+</button>
+        <button type="button" id="contrastBtn" onclick="toggleContrast()" aria-pressed="false">ንጽጽር</button>
+      </div>
+      <div class="row">
+        <select id="lang" aria-label="የድምጽ ቋንቋ">
+          <option value="am-ET">አማርኛ (am-ET)</option>
+          <option value="om-ET">Afaan Oromoo (om-ET)</option>
+          <option value="en-US">English (en-US)</option>
+          <option value="ar-SA">العربية (ar-SA)</option>
+          <option value="fr-FR">Français (fr-FR)</option>
+          <option value="zh-CN">中文 (zh-CN)</option>
+        </select>
+        <select id="currency" aria-label="መገበያያ ገንዘብ" onchange="renderCatalog()">
+          <option value="ETB">ETB (ብር)</option>
+          <option value="USD">USD ($)</option>
+          <option value="CNY">CNY (¥)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="AED">AED</option>
+          <option value="KES">KES</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="liveStatus" class="live-banner" role="status" aria-live="polite">
+      ዝግጁ ነው — ገጹ አንዴ ከተከፈተ በኋላ ያለ ዳታም መሠረታዊ ንባብ ይሠራል።
+    </div>
+
+    <section class="hero">
+      <h1>WALIIN International General Trading &amp; Investment Hub PLC</h1>
+      <p class="muted">ለውጭ ደንበኞችና ለጨረታዎች የተለየ የB2B፣ B2C፣ B2G እና B2W መድረክ። ማሳሰቢያ፦ ድምጽ-ወደ-ጽሑፍ እና የውጭ AI አገልግሎቶች ኢንተርኔት ዳታ ይፈልጋሉ።</p>
+      <div class="row">
+        <a href="tel:+251930127070"><button type="button" class="gold">+251 930 127 070</button></a>
+        <a href="tel:+251986608686"><button type="button" class="gold">+251 986 608 686</button></a>
+        <a href="https://wa.me" target="_blank" rel="noopener"><button type="button" class="emerald">WhatsApp</button></a>
+        <a href="mailto:infowaliininternational@gmail.com"><button type="button">infowaliininternational@gmail.com</button></a>
+      </div>
+    </section>
+
+    <section class="panel" id="voice-tools">
+      <h2>1. የድምጽ ንባብ እና የጽሑፍ ማስታወሻ</h2>
+      <label for="voiceInput">
+        ጥያቄ ወይም ማስታወሻ (ድምጽ-ወደ-ጽሑፍ ዳታ ይፈልጋል)
+        <input id="voiceInput" type="text" placeholder="እዚህ ይጻፉ ወይም በድምጽ ይናገሩ..." />
+      </label>
+      <div class="row">
+        <button type="button" onclick="startDictation()">በድምጽ ጻፍ</button>
+        <button type="button" class="gold" onclick="speakText(document.getElementById('voiceInput').value)">በድምጽ አንብብ</button>
+        <button type="button" onclick="stopVoice()">ድምጽ አቁም</button>
+      </div>
+    </section>
+
+    <section class="panel" id="media">
+      <h2>2. WALIIN ሚዲያ — የ60 ሰከንድ ስክሪፕቶች</h2>
+      <div class="grid" id="mediaGrid"></div>
+    </section>
+
+    <section class="panel" id="catalog">
+      <div class="row" style="justify-content: space-between;">
+        <h2>3. የምርትና የፕሮጀክት ካታሎግ</h2>
+        <label for="searchBox">
+          ፈልግ
+          <input id="searchBox" type="search" placeholder="ርዕስ ወይም ኮድ..." oninput="renderCatalog()" />
+        </label>
+      </div>
+      <div class="row" id="trackTabs" role="tablist" aria-label="የንግድ መስመሮች">
+        <button type="button" class="active" role="tab" aria-selected="true" onclick="setTrack('ALL', this)">ሁሉም</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setTrack('B2B', this)">B2B</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setTrack('B2C', this)">B2C</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setTrack('B2G', this)">B2G</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setTrack('B2W', this)">B2W</button>
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <section class="panel" id="publish">
+      <h2>4. አዲስ ምርት በስልክህ ላይ አስቀምጥ (Offline ይቆያል)</h2>
+      <div class="form-grid">
+        <label for="fTrack">
+          የንግድ መስመር
+          <select id="fTrack">
+            <option value="B2B">B2B</option>
+            <option value="B2C">B2C</option>
+            <option value="B2G">B2G</option>
+            <option value="B2W">B2W</option>
+          </select>
+        </label>
+        <label for="fCode">
+          HS / ዘርፍ ኮድ
+          <input id="fCode" type="text" placeholder="65511" />
+        </label>
+        <label for="fTitle">
+          ርዕስ
+          <input id="fTitle" type="text" placeholder="የምርቱ ርዕስ" />
+        </label>
+        <label for="fUsd">
+          መነሻ ዋጋ (USD)
+          <input id="fUsd" type="number" min="0" step="any" placeholder="1450" />
+        </label>
+      </div>
+      <label for="fSummary">
+        መግለጫ / የምስል ጽሑፍ ትርጉም (Caption)
+        <textarea id="fSummary" rows="2" placeholder="ግልጽ የምርት መግለጫ..."></textarea>
+      </label>
+      <div class="row">
+        <button type="button" class="emerald" onclick="addLocalItem()">በስልኩ መዝገብ ላይ አስቀምጥ</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    WALIIN International General Trading &amp; Investment Hub PLC • Addis Ababa, Ethiopia • +251 930 127 070 / +251 986 608 686 • infowaliininternational@gmail.com
+  </footer>
+
+  <script>
+    const RATES = { USD: 1, ETB: 126, CNY: 7.25, EUR: 0.92, AED: 3.67, KES: 129 };
+    const STORAGE_KEY = "waliin_saved_items_v1";
+    let activeTrack = "ALL";
+    let fontScale = Number(localStorage.getItem("waliin_font_scale")) || 1;
+
+    const defaultItems = [
+      {
+        track: "B2B",
+        code: "65511",
+        title: "የሶላር ኢነርጂ፣ ኢቪ ቻርጀር እና የግብርና ውሃ ፓምፕ",
+        usd: 1450,
+        summary: "ለፋብሪካዎች፣ ለገበሬዎችና ለአከፋፋዮች የተዘጋጀ ሙሉ ጥቅል።"
+      },
+      {
+        track: "B2G",
+        code: "84295",
+        title: "የመንገድ እና የኮንስትራክሽን ማሽነሪዎች (MAF ዝግጁ)",
+        usd: 48000,
+        summary: "ለመንግሥትና ለልማት ፕሮጀክቶች ጨረታ ከአምራች ውክልና እና ከመለዋወጫ ዋስትና ጋር።"
+      }
+    ];
+
+    const stories = [
+      {
+        id: 1,
+        tag: "ሜጋ ፕሮጀክት",
+        title: "የኢንዱስትሪ ፓርክ፣ የደረቅ ወደብና የኃይል ጨረታዎች ትስስር",
+        script: "ፈጣን የባቡር፣ የደረቅ ወደብና የንጹሕ ኃይል ፕሮጀክቶች አምራቾችንና ባለሀብቶችን በአንድ ሰንሰለት ያገናኛሉ።"
+      },
+      {
+        id: 2,
+        tag: "ማዕድን • ውሃ • ግብርና",
+        title: "እሴት የተጨመረበት ምርት ለዓለም አቀፍ ገበያ",
+        script: "የተፈጥሮ ሀብት በቴክኖሎጂ ተቀነባብሮ ሲወጣ ለገበሬውና ለባለሀብቱ ዘላቂ ዕድገት ይፈጥራል።"
+      }
+    ];
+
+    let items = loadSavedItems();
+
+    function loadSavedItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) && parsed.length ? parsed : defaultItems.slice();
+      } catch {
+        return defaultItems.slice();
+      }
+    }
+
+    function announce(msg) {
+      document.getElementById("liveStatus").textContent = msg;
+    }
+
+    function applyScale() {
+      fontScale = Math.min(1.5, Math.max(0.85, Number(fontScale.toFixed(2))));
+      document.documentElement.style.setProperty("--font-scale", String(fontScale));
+      localStorage.setItem("waliin_font_scale", String(fontScale));
+    }
+
+    function setScale(delta) {
+      fontScale += delta;
+      applyScale();
+      announce(`የጽሑፍ መጠን ወደ ${Math.round(fontScale * 100)}% ተቀይሯል።`);
+    }
+
+    function resetScale() {
+      fontScale = 1;
+      applyScale();
+      announce("የጽሑፍ መጠን ወደ መደበኛ (100%) ተመልሷል።");
+    }
+
+    function toggleContrast() {
+      const active = document.body.classList.toggle("high-contrast");
+      const btn = document.getElementById("contrastBtn");
+      btn.setAttribute("aria-pressed", String(active));
+      localStorage.setItem("waliin_high_contrast", active ? "1" : "0");
+      announce(active ? "ከፍተኛ ንጽጽር በርቷል።" : "ከፍተኛ ንጽጽር ጠፍቷል።");
+    }
+
+    function speakText(text) {
+      if (!text || !("speechSynthesis" in window)) {
+        announce("በዚህ ስልክ ላይ የድምጽ ንባብ አልተገኘም።");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = document.getElementById("lang").value;
+      window.speechSynthesis.speak(u);
+      announce("ጽሑፉ በድምጽ እየተነበበ ነው።");
+    }
+
+    function stopVoice() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        announce("የድምጽ ንባብ ቆሟል።");
+      }
+    }
+
+    function startDictation() {
+      if (!navigator.onLine) {
+        announce("ኢንተርኔት ዳታ ስለሌለ ድምጽ-ወደ-ጽሑፍ አይሠራም፤ እባክዎ በእጅ ይጻፉ።");
+        return;
+      }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        announce("ድምጽ-ወደ-ጽሑፍ ለመጠቀም Chrome ይጠቀሙ።");
+        return;
+      }
+      const rec = new SR();
+      rec.lang = document.getElementById("lang").value;
+      rec.onresult = (e) => {
+        document.getElementById("voiceInput").value = e.results[0][0].transcript;
+        announce("ድምጹ ወደ ጽሑፍ ተቀይሯል።");
+      };
+      rec.onerror = () => announce("ድምጹን መቀበል አልተቻለም።");
+      rec.start();
+      announce("በማዳመጥ ላይ...");
+    }
+
+    function esc(v) {
+      return String(v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function setTrack(track, btn) {
+      activeTrack = track;
+      document.querySelectorAll("#trackTabs button").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderCatalog();
+      announce(`የ${track} ዝርዝር ታይቷል።`);
+    }
+
+    function addLocalItem() {
+      const title = document.getElementById("fTitle").value.trim();
+      const summary = document.getElementById("fSummary").value.trim();
+      if (!title || !summary) {
+        announce("እባክዎ ርዕስ እና መግለጫ ያስገቡ።");
+        return;
+      }
+      items.unshift({
+        track: document.getElementById("fTrack").value,
+        code: document.getElementById("fCode").value.trim() || "65511",
+        title,
+        usd: Math.max(0, Number(document.getElementById("fUsd").value) || 0),
+        summary
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {}
+      document.getElementById("fTitle").value = "";
+      document.getElementById("fSummary").value = "";
+      renderCatalog();
+      announce("አዲሱ ምርት በስልክህ ላይ ተቀምጧል፤ ያለ ዳታም ይታያል።");
+    }
+
+    function renderMedia() {
+      document.getElementById("mediaGrid").innerHTML = stories.map((s) => `
+        <article class="card">
+          <span class="badge">${esc(s.tag)}</span>
+          <h3>${esc(s.title)}</h3>
+          <div class="script-box">${esc(s.script)}</div>
+          <div class="row">
+            <button type="button" class="gold" onclick="speakText(${JSON.stringify(s.title + '. ' + s.script)})">በድምጽ አንብብ</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCatalog() {
+      const cur = document.getElementById("currency").value;
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        const okTrack = activeTrack === "ALL" || item.track === activeTrack;
+        const okQuery = !q || `${item.title} ${item.code} ${item.summary}`.toLowerCase().includes(q);
+        return okTrack && okQuery;
+      });
+      document.getElementById("catalogGrid").innerHTML = filtered.map((item) => {
+        const price = ((Number(item.usd) || 0) * RATES[cur]).toLocaleString(undefined, { maximumFractionDigits: 2 });
+        const mail = `mailto:infowaliininternational@gmail.com{encodeURIComponent(item.track + " - " + item.title)}`;
+        return `
+          <article class="card">
+            <span class="badge">${esc(item.track)} • ኮድ ${esc(item.code)}</span>
+            <h3>${esc(item.title)}</h3>
+            <div class="price">${price} ${cur}</div>
+            <p class="muted">${esc(item.summary)}</p>
+            <div class="row">
+              <a href="${mail}"><button type="button" class="gold">የዋጋ መጠየቂያ ላክ</button></a>
+              <button type="button" class="sky" onclick="speakText(${JSON.stringify(item.title + '. ' + item.summary)})">አንብብ</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    applyScale();
+    if (localStorage.getItem("waliin_high_contrast") === "1") {
+      document.body.classList.add("high-contrast");
+      document.getElementById("contrastBtn").setAttribute("aria-pressed", "true");
+    }
+
+    window.addEventListener("online", () => announce("ኢንተርኔት ተገናኝቷል።"));
+    window.addEventListener("offline", () => announce("ኢንተርኔት ተቋርጧል — የተቀመጡ ገጾችና ምርቶች ያለ ዳታ ይታያሉ።"));
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    renderMedia();
+    renderCatalog();
+  </script>
+</body>
+</html>
